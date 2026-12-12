@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "prepared_at": "2026-12-12T21:39:34Z",
+  "line": {
+    "repo": "nsiccha/GeoJSON.jl",
+    "ref": "dogfood",
+    "sha": "c28a199788fa9bbc5f7574e44f66d70179cb0cd2"
+  },
+  "upstream": {
+    "repo": "JuliaGeo/GeoJSON.jl",
+    "ref": "main",
+    "sha": "0da2f66d6af252aa91b94bb8468554ea1093bbf3"
+  },
+  "problems": [
+    {
+      "id": "json-1",
+      "title": "Read and write GeoJSON with JSON 1",
+      "summary": "The 0.8.4 release relies on the earlier JSON interface. The migration preserves the existing GeoJSON API, including input wrappers and long JSON strings.",
+      "role": "fix",
+      "upstream_refs": [
+        {
+          "url": "https://github.com/JuliaGeo/GeoJSON.jl/pull/131",
+          "relation": "related"
+        }
+      ],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "2276da90cd2abdc37de0f2ea463b0ebfad4a4df0",
+          "6ffe23df6b92dc5f5f46852b6bc141be703cb435",
+          "585baee4351e260c3ae5fccb00d8e3e94b98231c",
+          "3749797962e1e0454b6480d528864816fcbe9b60",
+          "255ed66426e5818bae7cd6715ab99e2dbfe310e3",
+          "d663dc3258ff3ac7318c6a61f51a5be31f399f91"
+        ],
+        "commits": [],
+        "why_together": "The contract fixtures, migration, precompile workloads and dependency floors describe the same API transition."
+      },
+      "depends_on": [],
+      "requires": [],
+      "validation": [
+        {
+          "base": "c28a199788fa9bbc5f7574e44f66d70179cb0cd2",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load GeoJSON",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "GeoJSON 0.8.6 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        },
+        {
+          "base": "c28a199788fa9bbc5f7574e44f66d70179cb0cd2",
+          "tests": [
+            "test/reading_writing.jl"
+          ],
+          "result": "passed",
+          "detail": "308 read and write checks passed with the pinned JSON stack. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        }
+      ]
+    },
+    {
+      "id": "coordinate-io",
+      "title": "Reduce coordinate parsing and writing overhead",
+      "summary": "Native coordinate arrays pay for generic conversion and repeated schema construction. The second change scans coordinates directly, writes numbers with Ryu and constructs column unions once.",
+      "role": "fix",
+      "upstream_refs": [
+        {
+          "url": "https://github.com/JuliaGeo/GeoJSON.jl/pull/132",
+          "relation": "related"
+        }
+      ],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "071c98162982fe152e64855d2f34556515c5a532",
+          "ddcc14c02dbb52f534cc3ade38b8f2de7502af72",
+          "cf6a38f8ae154b2e6e1da9622e4b39d1a43f9184",
+          "76b12bc75e7c7c1dbe5ca24c0d4dd95009885278",
+          "c28a199788fa9bbc5f7574e44f66d70179cb0cd2"
+        ],
+        "commits": [],
+        "why_together": "The direct readers, writers and schema changes use the new JSON path. Tests cover arities and exceptional values."
+      },
+      "depends_on": [
+        "json-1"
+      ],
+      "requires": [],
+      "validation": [
+        {
+          "base": "c28a199788fa9bbc5f7574e44f66d70179cb0cd2",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load GeoJSON",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "GeoJSON 0.8.6 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        },
+        {
+          "base": "c28a199788fa9bbc5f7574e44f66d70179cb0cd2",
+          "tests": [
+            "test/reading_writing.jl"
+          ],
+          "result": "passed",
+          "detail": "308 read and write checks passed with the pinned JSON stack. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        }
+      ]
+    }
+  ]
+}
